@@ -30,6 +30,19 @@ Bluetooth's +8 dBm transmit power and disabled 2 Mbps PHY are retained.
 Runtime sensitivity adjustments reset to their defaults after waking from
 deep sleep, just as they do after rebooting.
 
+## Bluetooth disconnect workaround
+
+The right half no longer fetches or proxies the left half's battery level.
+This avoids the host-disconnect out-of-bounds battery event path reported in
+[ZMK issue #3522](https://github.com/zmkfirmware/zmk/issues/3522). The right
+half still reports its own battery level. The PC will no longer receive the
+left half's battery level. Key input, pointing, and power-saving settings
+are unchanged by this workaround.
+
+This is a confirmed code-path workaround, not a verified fix for the
+company PC's pointer lag. Commit `8acab27` provides the 30-minute-sleep
+baseline with peripheral battery reporting enabled for comparison.
+
 ## Trackball sensitivity
 
 On the MOUSE layer, the left-hand W/S pair adjusts pointer speed and the E/D
