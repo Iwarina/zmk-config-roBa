@@ -17,7 +17,7 @@ not required and would erase Bluetooth bonds and other saved bindings.
 
 ## Battery power saving
 
-Both halves enter deep sleep after 15 minutes of inactivity on battery
+Both halves enter deep sleep after 30 minutes of inactivity on battery
 power. The key matrix is configured as a wakeup source: press a key on
 each sleeping half to wake it, allowing a few seconds for Bluetooth to
 reconnect before typing. The trackball and encoder are not configured as
