@@ -2,11 +2,13 @@
 
 #include "sensitivity.h"
 
-// 50%, 75%, 100%, 125%, 150%; the denominator is always four.
+// At 800 CPI these ratios give 400, 600, 720, 900 and 1200 effective CPI.
+static const uint8_t pointer_ratios[] = {20, 30, 36, 45, 60};
 static atomic_t levels[ROBA_SENSITIVITY_MODE_COUNT] = {ATOMIC_INIT(2), ATOMIC_INIT(2)};
 
 uint8_t roba_sensitivity_numerator(enum roba_sensitivity_mode mode) {
-    return (uint8_t)atomic_get(&levels[mode]) + 2;
+    uint8_t level = (uint8_t)atomic_get(&levels[mode]);
+    return mode == ROBA_SENSITIVITY_POINTER ? pointer_ratios[level] : (level + 2) * 10;
 }
 
 void roba_sensitivity_adjust(enum roba_sensitivity_mode mode, bool increase) {

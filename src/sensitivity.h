@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#define ROBA_SENSITIVITY_DENOMINATOR 40
+
 enum roba_sensitivity_mode {
     ROBA_SENSITIVITY_POINTER,
     ROBA_SENSITIVITY_SCROLL,

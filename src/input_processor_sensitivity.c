@@ -27,9 +27,9 @@ static int sensitivity_handle_event(const struct device *dev, struct input_event
         weighted += *remainder;
     }
 
-    event->value = weighted / 4;
+    event->value = weighted / ROBA_SENSITIVITY_DENOMINATOR;
     if (remainder) {
-        *remainder = weighted - (event->value * 4);
+        *remainder = weighted % ROBA_SENSITIVITY_DENOMINATOR;
     }
     return ZMK_INPUT_PROC_CONTINUE;
 }
